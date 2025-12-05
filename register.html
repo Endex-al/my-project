@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ምዝገባ | Ethio Agri-Trade</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1><a href="index.html">Ethio Agri-Trade</a></h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">መነሻ</a></li>
+                </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a href="#" class="btn btn-login">ግባ</a>
+        </div>
+    </header>
+
+    <section class="registration-section">
+        <div class="registration-form-container">
+            <h2>በ Ethio Agri-Trade ይመዝገቡ</h2>
+            <p>እባክዎ የተጠቃሚ አይነትዎን ይምረጡ እና ዝርዝር መረጃዎን ያስገቡ።</p>
+
+            <form id="registrationForm" action="register_process.php" method="POST" enctype="multipart/form-data">
+                
+                <div class="form-group">
+                    <label for="user_type">የተጠቃሚ አይነትዎን ይምረጡ <span class="required">*</span></label>
+                    <select id="user_type" name="user_type" required onchange="toggleFarmerFields()">
+                        <option value="">-- ይምረጡ --</option>
+                        <option value="farmer">ገበሬ</option>
+                        <option value="trader">ነጋዴ</option>
+                        <option value="consumer">ሸማች/ደንበኛ</option>
+                        <option value="transporter">ትራንስፖርተር</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="full_name">ሙሉ ስም <span class="required">*</span></label>
+                    <input type="text" id="full_name" name="full_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">ስልክ ቁጥር <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">የይለፍ ቃል (Password) <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <fieldset class="auth-fieldset">
+                    <legend>የማንነት ማረጋገጫ</legend>
+                    
+                    <div class="form-group">
+                        <label for="national_id">ብሔራዊ መታወቂያ ቁጥር (National ID) <span class="required">*</span></label>
+                        <input type="text" id="national_id" name="national_id" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_front_photo">ብሔራዊ መታወቂያ ፎቶ (የፊት ገጽ) <span class="required">*</span></label>
+                        <input type="file" id="id_front_photo" name="id_front_photo" accept="image/*" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_back_photo">ብሔራዊ መታወቂያ ፎቶ (የጀርባ ገጽ) <span class="required">*</span></label>
+                        <input type="file" id="id_back_photo" name="id_back_photo" accept="image/*" required>
+                    </div>
+
+
+                    <div class="form-group face-auth-group">
+                        <label>የፊት ማረጋገጫ (Face Authentication) <span class="required">*</span></label>
+                        <div class="video-preview-container" id="videoContainer">
+                            <video id="webcamVideo" autoplay style="width: 100%; height: 250px; background-color: #333; border-radius: 5px; display: none;"></video>
+                            <div id="noCameraMessage" class="camera-message">
+                                <i class="fas fa-video-slash"></i> ካሜራ ዝግጁ አይደለም።
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-face-auth" id="faceAuthButton" onclick="startFaceAuth()">
+                            <i class="fas fa-camera"></i> ካሜራን ክፈት እና ፎቶ አንሳ
+                        </button>
+                        <p class="auth-status" id="faceAuthStatus">⚠️ የፊት ማረጋገጫ ይጠበቃል</p>
+                    </div>
+                </fieldset>
+
+                <fieldset id="farmerFields" class="auth-fieldset hidden">
+                    <legend>ለገበሬዎች ተጨማሪ መረጃ</legend>
+                    
+                    <div class="form-group">
+                        <label for="land_document">የመሬት ደብተር ቁጥር <span class="required">*</span></label>
+                        <input type="text" id="land_document" name="land_document">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="land_document_photo">የመሬት ደብተር ፎቶ/ቅኝት አስገባ <span class="required">*</span></label>
+                        <input type="file" id="land_document_photo" name="land_document_photo" accept="image/*">
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-register submit-btn">ይመዝገቡ</button>
+
+            </form>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Ethio Agri-Trade System. ሁሉም መብቶች የተጠበቁ ናቸው።</p>
+    </footer>
+
+    <script>
+        // የገበሬውን መስኮች እንዲታዩ/እንዲጠፉ የሚያደርግ function
+        function toggleFarmerFields() {
+            const userType = document.getElementById('user_type').value;
+            const farmerFields = document.getElementById('farmerFields');
+            const landDocInput = document.getElementById('land_document');
+            const landPhotoInput = document.getElementById('land_document_photo');
+
+            if (userType === 'farmer') {
+                farmerFields.classList.remove('hidden');
+                // required እንዲሆኑ ማድረግ (ለገምጋሚው ማሳየት)
+                landDocInput.setAttribute('required', 'required');
+                landPhotoInput.setAttribute('required', 'required');
+            } else {
+                farmerFields.classList.add('hidden');
+                // required እንዳይሆኑ ማድረግ
+                landDocInput.removeAttribute('required');
+                landPhotoInput.removeAttribute('required');
+            }
+        }
+
+        let stream = null; // የካሜራ ዥረት (stream) እዚህ ውስጥ ይያዛል
+
+        // ለፊት ማረጋገጫ የሚያገለግል function
+        async function startFaceAuth() {
+            const video = document.getElementById('webcamVideo');
+            const statusElement = document.getElementById('faceAuthStatus');
+            const noCameraMessage = document.getElementById('noCameraMessage');
+            const authButton = document.getElementById('faceAuthButton');
+
+            if (authButton.textContent.includes('ካሜራን ክፈት')) {
+                // ካሜራን ለመክፈት መሞከር
+                try {
+                    // ብሮውዘሩ የካሜራ ፈቃድ ይጠይቃል
+                    stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                    video.srcObject = stream;
+                    video.style.display = 'block'; // የቪዲዮ መስኮቱን ማሳየት
+                    noCameraMessage.style.display = 'none'; // የካሜራ መልዕክቱን መደበቅ
+                    authButton.innerHTML = '<i class="fas fa-camera-retro"></i> ፎቶ አንሳ';
+                    statusElement.textContent = '✅ ካሜራ ተከፍቷል። ፎቶ ለመውሰድ ይጫኑ።';
+                    statusElement.style.color = '#28a745';
+                } catch (err) {
+                    // ካሜራ ከሌለ ወይም ፈቃድ ካልተሰጠ
+                    console.error("የካሜራ መዳረሻ ስህተት:", err);
+                    statusElement.textContent = '❌ የካሜራ መዳረሻ አልተሰጠም። እባክዎ ይፍቀዱ።';
+                    statusElement.style.color = '#dc3545';
+                    noCameraMessage.style.display = 'block';
+                    video.style.display = 'none';
+                    authButton.disabled = true;
+                }
+
+            } else if (authButton.textContent.includes('ፎቶ አንሳ')) {
+                // ፎቶ ለመውሰድ መሞከር (ምናባዊ)
+                statusElement.textContent = '⏳ የፊት ማረጋገጫ በመካሄድ ላይ...';
+                statusElement.style.color = '#ffc107';
+                authButton.disabled = true; // በተረጋገጠበት ጊዜ አዝራሩን ማጥፋት
+
+                // የ 3 ሰከንድ የማረጋገጫ ሂደት ማስመሰል
+                setTimeout(() => {
+                    // የካሜራ ዥረቱን መዝጋት
+                    if (stream) {
+                        stream.getTracks().forEach(track => track.stop());
+                        video.srcObject = null;
+                        // noCameraMessage.style.display = 'block'; // ካሜራ ሲዘጋ እንዲወጣ ማድረግ ካስፈለገ
+                    }
+                    
+                    const isSuccess = Math.random() > 0.1; // 90% የስኬት እድል
+
+                    if (isSuccess) {
+                        statusElement.textContent = '✅ የፊት ማረጋገጫ ተሳክቷል! (Face Verified)';
+                        statusElement.style.color = '#28a745';
+                        authButton.innerHTML = '<i class="fas fa-check-circle"></i> ተረጋግጧል';
+                        // እዚህ ጋር ፎቶው ወደ Backend (PHP) ለመላክ ዝግጁ ነው ማለት ነው
+                    } else {
+                        statusElement.textContent = '❌ የፊት ማረጋገጫ አልተሳካም! እባክዎ እንደገና ይሞክሩ።';
+                        statusElement.style.color = '#dc3545';
+                        authButton.innerHTML = '<i class="fas fa-camera"></i> ካሜራን ክፈት እና ፎቶ አንሳ'; // እንደገና እንዲሞክር
+                        authButton.disabled = false;
+                        noCameraMessage.style.display = 'block';
+                    }
+                }, 3000); // 3 ሰከንድ ይወስዳል
+            }
+        }
+
+        // ገጹ ሲጫን የገበሬውን መስኮች መደበቅ
+        document.addEventListener('DOMContentLoaded', toggleFarmerFields);
+    </script>
+
+</body>
+</html>

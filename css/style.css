@@ -1,0 +1,390 @@
+/* ---- 1. አጠቃላይ ቅንጅቶች (Reset & Base Styles) ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* ሁሉንም ንጥረ ነገሮች ለመቆጣጠር ይረዳል */
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* ቀደም ሲል ያመጣነው ፎንት */
+    line-height: 1.6;
+    background-color: #f4f7f6; /* ቀላል ግራጫ ዳራ */
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ለሊንኮች (Links) */
+a {
+    text-decoration: none;
+    color: #007bff;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* ለሁሉም አዝራሮች (Buttons) */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-login {
+    background-color: #28a745; /* አረንጓዴ ቀለም */
+    color: white;
+}
+
+.btn-login:hover {
+    background-color: #1e7e34;
+}
+
+.btn-register {
+    background-color: #007bff; /* ሰማያዊ ቀለም */
+    color: white;
+    margin-left: 10px;
+}
+
+.btn-register:hover {
+    background-color: #0056b3;
+}
+
+.btn-search {
+    background-color: #ffc107; /* ቢጫ ቀለም */
+    color: #333;
+    border: none;
+    padding: 15px 25px;
+}
+
+.btn-search:hover {
+    background-color: #e0a800;
+}
+
+
+/* ---- 2. Header (ራስጌ) ቅንጅቶች ---- */
+.main-header {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between; /* እርስ በእርስ እንዲራራቁ */
+    align-items: center;
+}
+
+.logo h1 {
+    color: #28a745;
+    font-size: 24px;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav li {
+    margin: 0 15px;
+}
+
+.main-nav a {
+    color: #333;
+    font-weight: 600;
+    padding-bottom: 5px;
+}
+
+.main-nav a.active, .main-nav a:hover {
+    color: #28a745;
+    border-bottom: 2px solid #28a745;
+}
+
+
+/* ---- 3. Hero Section (ዋናው ይዘት) ቅንጅቶች ---- */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://via.placeholder.com/1920x600/3498db/ffffff?text=Ethiopian+Farm'); /* ለጊዜው placeholder ምስል */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero-content h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ለፍለጋው ሳጥን */
+.search-box {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.search-box input[type="text"] {
+    padding: 15px;
+    width: 400px;
+    border: none;
+    border-radius: 5px 0 0 5px; /* ግራ በኩል ብቻ እንዲጠጋ */
+    font-size: 16px;
+}
+
+.search-box .btn-search {
+    border-radius: 0 5px 5px 0; /* ቀኝ በኩል ብቻ እንዲጠጋ */
+    border: none;
+}
+
+
+/* ---- 4. Features Section (የአገልግሎት ማስታወቂያ) ቅንጅቶች ---- */
+.features-section {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.features-section h3 {
+    font-size: 32px;
+    color: #28a745;
+    margin-bottom: 40px;
+}
+
+.feature-cards {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    flex: 1; /* ቦታውን በእኩል እንዲካፈል */
+    max-width: 300px;
+    text-align: left;
+    transition: transform 0.3s ease;
+    border-top: 5px solid #007bff;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* ሲነኩት ወደላይ ከፍ እንዲል */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+}
+
+
+/* ---- 5. Footer (እግርጌ) ቅንጅቶች ---- */
+.main-footer {
+    background-color: #34495e;
+    color: white;
+    padding: 20px 5%;
+    text-align: center;
+    border-top: 5px solid #28a745;
+}
+
+.footer-links a {
+    color: #99a9b7;
+    margin: 0 10px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+/* ---- የምዝገባ ገጽ (Registration Section) ቅንጅቶች ---- */
+.registration-section {
+    padding: 50px 20px;
+    background-color: #e9ecef; /* ቀላል የዳራ ቀለም */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.registration-form-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+}
+
+.registration-form-container h2 {
+    color: #007bff;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.registration-form-container p {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 30px;
+}
+
+/* ለፎርም ግሩፕስ */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="password"],
+.form-group input[type="file"],
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* ለሚጠበቅ (Required) ምልክት */
+.required {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* ለ Authentication Fieldset */
+.auth-fieldset {
+    border: 1px solid #007bff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    transition: all 0.5s ease-in-out;
+}
+
+.auth-fieldset legend {
+    font-weight: 700;
+    color: #007bff;
+    padding: 0 10px;
+    font-size: 18px;
+}
+
+/* ለ Face Auth Button */
+.btn-face-auth {
+    background-color: #ffc107;
+    color: #333;
+    width: 100%;
+    border: none;
+    padding: 15px;
+}
+
+.btn-face-auth i {
+    margin-right: 10px;
+}
+
+.auth-status {
+    margin-top: 10px;
+    font-size: 14px;
+    font-style: italic;
+    color: #dc3545;
+    text-align: center;
+}
+
+/* ገበሬ ካልሆነ የሚደበቅ ክፍል */
+.hidden {
+    display: none;
+    opacity: 0;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+/* የመመዝገቢያ ማስገቢያ አዝራር */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    margin-top: 20px;
+    background-color: #28a745;
+}
+
+.submit-btn:hover {
+    background-color: #1e7e34;
+}
+/* ---- ለ Face Authentication የተጨመረ CSS ---- */
+
+.video-preview-container {
+    position: relative;
+    width: 100%;
+    height: 250px; /* ቋሚ ቁመት መስጠት */
+    margin-bottom: 15px;
+    border: 2px dashed #007bff;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.camera-message {
+    text-align: center;
+    padding: 50px 0;
+    color: #6c757d;
+    font-size: 18px;
+    background-color: #f8f9fa;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.camera-message i {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+#webcamVideo {
+    /* በ JavaScript የሚታይ/የሚደበቅ */
+    object-fit: cover;
+}
+
+.btn-face-auth {
+    /* አዝራሩ ሲሰናከል የሚኖረው መልክ */
+    background-color: #ffc107;
+    color: #333;
+    width: 100%;
+    border: none;
+    padding: 15px;
+}
+
+.btn-face-auth:disabled {
+    background-color: #adb5bd;
+    cursor: not-allowed;
+}
+
+.auth-status {
+    /* ማሳወቂያው መሃል ላይ እንዲሆን */
+    text-align: center;
+    font-weight: 600;
+}

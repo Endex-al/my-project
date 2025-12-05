@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ግባ | Ethio Agri-Trade</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1><a href="index.html">Ethio Agri-Trade</a></h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">መነሻ</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a href="register.html" class="btn btn-register">ተመዝገብ</a>
+        </div>
+    </header>
+
+    <section class="registration-section">
+        <div class="registration-form-container">
+            <h2>ወደ Ethio Agri-Trade ይግቡ</h2>
+            <p>በምዝገባ ወቅት ያስገቡትን ስልክ ቁጥር እና የይለፍ ቃል ይጠቀሙ።</p>
+
+            <form id="loginForm" action="login_process.php" method="POST">
+                
+                <div class="form-group">
+                    <label for="phone">ስልክ ቁጥር <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">የይለፍ ቃል (Password) <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <p id="error-message" class="error-message"></p>
+
+                <button type="submit" class="btn btn-login submit-btn">ግባ</button>
+                
+                <p class="forgot-password-link">
+                    <a href="#">የይለፍ ቃል ረሳሁ?</a>
+                </p>
+
+            </form>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 Ethio Agri-Trade System. ሁሉም መብቶች የተጠበቁ ናቸው።</p>
+    </footer>
+
+    <style>
+        .error-message {
+            color: #dc3545;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .forgot-password-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+
+</body>
+</html>
